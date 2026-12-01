@@ -20,12 +20,17 @@ static void torture_string_equal(void **state)
 {
     (void)state; /* unused */
     assert_string_equal("wurst", "wurst");
+    /* NULL arguments are handled gracefully */
+    assert_string_equal(NULL, NULL);
 }
 
 static void torture_string_not_equal(void **state)
 {
     (void)state; /* unused */
     assert_string_not_equal("wurst", "brot");
+    /* NULL arguments are handled gracefully */
+    assert_string_not_equal("wurst", NULL);
+    assert_string_not_equal(NULL, "brot");
 }
 
 int main(void) {

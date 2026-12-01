@@ -5187,7 +5187,9 @@ void assert_double_not_equal(double a, double b, double epsilon);
  * @brief Assert that the two given strings are equal.
  *
  * The function prints an error message to standard error and terminates the
- * test by calling fail() if the strings are not equal.
+ * test by calling fail() if the strings are not equal.  NULL arguments are
+ * handled gracefully: two NULL pointers are considered equal, and a NULL
+ * pointer compared against a string fails the assertion.
  *
  * @param[in]  a  The string to check.
  *
@@ -5204,7 +5206,9 @@ void assert_string_equal(const char *a, const char *b);
  * @brief Assert that the two given strings are not equal.
  *
  * The function prints an error message to standard error and terminates the
- * test by calling fail() if the strings are equal.
+ * test by calling fail() if the strings are equal.  NULL arguments are
+ * handled gracefully: two NULL pointers are considered equal, and a NULL
+ * pointer compared against a string passes the assertion.
  *
  * @param[in]  a  The string to check.
  *

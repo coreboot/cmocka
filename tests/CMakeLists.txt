@@ -74,6 +74,7 @@ set(CMOCKA_TESTS
     test_set_errno
     test_set_errno_fail
     test_string
+    test_string_fail
     test_wildcard
     test_skip_filter
     test_skip_filter_env
@@ -149,6 +150,14 @@ set_tests_properties(
         PROPERTIES
         PASS_REGULAR_EXPRESSION
         "\\[  FAILED  \\] tests: 1 test"
+)
+
+# test_string_fail
+set_tests_properties(
+    test_string_fail
+        PROPERTIES
+        PASS_REGULAR_EXPRESSION
+        "\\[  FAILED  \\] tests: 2 test"
 )
 
 # test_assert_macros_fail
