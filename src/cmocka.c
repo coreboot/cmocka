@@ -2051,6 +2051,15 @@ static bool integer_not_in_range_display_error(
  */
 static bool string_equal_display_error(
         const char * const left, const char * const right) {
+    if (left == NULL || right == NULL) {
+        if (left == right) {
+            return true;
+        }
+        cmocka_print_error("\"%s\" != \"%s\"\n",
+                           left == NULL ? "(null)" : left,
+                           right == NULL ? "(null)" : right);
+        return false;
+    }
     if (strcmp(left, right) == 0) {
         return true;
     }
@@ -2066,6 +2075,15 @@ static bool string_equal_display_error(
  */
 static bool string_not_equal_display_error(
         const char * const left, const char * const right) {
+    if (left == NULL || right == NULL) {
+        if (left != right) {
+            return true;
+        }
+        cmocka_print_error("\"%s\" == \"%s\"\n",
+                           left == NULL ? "(null)" : left,
+                           right == NULL ? "(null)" : right);
+        return false;
+    }
     if (strcmp(left, right) != 0) {
         return true;
     }
