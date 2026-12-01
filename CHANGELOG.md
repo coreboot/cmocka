@@ -4,6 +4,30 @@ All notable changes to cmocka since version 0.1 are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [2.0.3] - 2026-12-01
+
+### Changed
+
+- The `count` argument of functions that accept `EXPECT_*` values is now
+  signed
+- Replaced obsolete `CMAKE_COMPILER_IS_GNUCC` with `CMAKE_C_COMPILER_ID`
+- Added `-Wsign-conversion` to the `PICKY_DEVELOPER` build mode
+
+### Fixed
+
+- Fixed crash in `assert_string_equal()` and `assert_string_not_equal()`
+  when passed `NULL`; they now report a test failure (#118)
+- Fixed access attribute with GCC 10 (#115)
+- Fixed `-Werror` build failures:
+  - Clang 17+ warning about the GNU `##__VA_ARGS__` extension in
+    `fail_msg()` and `cm_print_error()`
+  - Clang `_Generic` C11 extension warning caused by glibc's `strstr()`
+    and `strchr()` macros in C99 builds
+  - GCC `-Wclobbered` warning in `cmocka_run_one_test_or_fixture()`
+- Fixed `-Wsign-conversion` warnings in the library, including on 32-bit
+  x86 where `__LINE__` is now kept as `size_t` and printed with `%zu`
+- Fixed another typo in `CMOCKA_DISABLE_DEPRECATION_WARNINGS`
+
 ## [2.0.2] - 2026-01-12
 
 ### Fixed
@@ -430,7 +454,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 - Initial cmockery release: A lightweight library to simplify and
   generalize the process of writing unit tests for C applications
 
-[Unreleased]: https://gitlab.com/cmocka/cmocka/compare/cmocka-2.0.1...HEAD
+[Unreleased]: https://gitlab.com/cmocka/cmocka/compare/cmocka-2.0.3...HEAD
+[2.0.3]: https://gitlab.com/cmocka/cmocka/compare/cmocka-2.0.2...cmocka-2.0.3
 [2.0.2]: https://gitlab.com/cmocka/cmocka/compare/cmocka-2.0.1...cmocka-2.0.2
 [2.0.1]: https://gitlab.com/cmocka/cmocka/compare/cmocka-2.0.0...cmocka-2.0.1
 [1.1.8]: https://gitlab.com/cmocka/cmocka/compare/cmocka-1.1.7...cmocka-1.1.8
