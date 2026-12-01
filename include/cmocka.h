@@ -247,11 +247,15 @@ extern "C" {
  * Without this, newer compilers like GCC-12 will print
  * `-Wmaybe-uninitialized` warnings.
  *
+ * GCC 10 knows the access attribute but rejects the 'none' mode, which was
+ * only added in GCC 11. Clang defines __GNUC__ as 4, so it is not affected
+ * by the version check.
+ *
  * See:
  * https://gcc.gnu.org/onlinedocs/gcc-12.2.0/gcc/Common-Function-Attributes.html#Common-Function-Attributes
  */
 #ifdef __has_attribute
-#if __has_attribute(access)
+#if __has_attribute(access) && (defined(__clang__) || __GNUC__ >= 11)
 #define CMOCKA_NO_ACCESS_ATTRIBUTE \
     __attribute__((access(none, 1), access(none, 2)))
 #endif
