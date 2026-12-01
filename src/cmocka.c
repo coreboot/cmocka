@@ -596,7 +596,11 @@ static bool c_strreplace(char *src,
         return false;
     }
 
-    p = strstr(src, pattern);
+    /*
+     * The parentheses keep glibc's strstr()/strchr() macros from expanding.
+     * They use _Generic, which is a C11 extension in our C99 build.
+     */
+    p = (strstr)(src, pattern);
     /* There is nothing to replace */
     if (p == NULL) {
         return true;
@@ -624,7 +628,7 @@ static bool c_strreplace(char *src,
         if (str_replaced != NULL) {
             *str_replaced = true;
         }
-        p = strstr(src + offset + repl_len, pattern);
+        p = (strstr)(src + offset + repl_len, pattern);
     } while (p != NULL);
 
     return true;
@@ -4652,7 +4656,7 @@ static void cmprintf_tap(enum cm_printf_type type,
             }
 
             /* Check if message contains newlines */
-            is_multiline = (strchr(error_message, '\n') != NULL);
+            is_multiline = ((strchr)(error_message, '\n') != NULL);
 
             print_message("  ---\n");
 
@@ -4663,7 +4667,7 @@ static void cmprintf_tap(enum cm_printf_type type,
                 while (p[0] != '\0') {
                     char *q = p;
 
-                    p = strchr(q, '\n');
+                    p = (strchr)(q, '\n');
                     if (p != NULL) {
                         p[0] = '\0';
                     }
