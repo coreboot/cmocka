@@ -4,6 +4,14 @@ All notable changes to cmocka since version 0.1 are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [2.0.4] - 2026-12-02
+
+### Fixed
+
+- Fixed `fail_msg()` and `cm_print_error()` failing to build with GCC in
+  strict ISO C modes (`-std=c99`, `-std=c11`) when called without variadic
+  arguments, a regression introduced in 2.0.3
+
 ## [2.0.3] - 2026-12-01
 
 ### Changed
@@ -454,7 +462,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 - Initial cmockery release: A lightweight library to simplify and
   generalize the process of writing unit tests for C applications
 
-[Unreleased]: https://gitlab.com/cmocka/cmocka/compare/cmocka-2.0.3...HEAD
+[Unreleased]: https://gitlab.com/cmocka/cmocka/compare/cmocka-2.0.4...HEAD
+[2.0.4]: https://gitlab.com/cmocka/cmocka/compare/cmocka-2.0.3...cmocka-2.0.4
 [2.0.3]: https://gitlab.com/cmocka/cmocka/compare/cmocka-2.0.2...cmocka-2.0.3
 [2.0.2]: https://gitlab.com/cmocka/cmocka/compare/cmocka-2.0.1...cmocka-2.0.2
 [2.0.1]: https://gitlab.com/cmocka/cmocka/compare/cmocka-2.0.0...cmocka-2.0.1
