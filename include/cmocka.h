@@ -264,27 +264,6 @@ extern "C" {
 #define CMOCKA_NO_ACCESS_ATTRIBUTE
 #endif
 
-/* Expands to a comma followed by the given arguments if any were passed,
- * and to nothing otherwise. Uses the standard C23/C++20 __VA_OPT__()
- * where available to avoid the GNU ',' ## __VA_ARGS__ token pasting
- * extension, which clang rejects with -Wgnu-zero-variadic-macro-arguments
- * when -Werror is in effect.
- *
- * clang >= 8 supports __VA_OPT__() in all language modes.  GCC accepts it
- * in C23 (and gnu99) modes but rejects it in strict pre-C23 modes
- * (-std=c99 -Wpedantic), so only use it there when the language mode
- * allows it.  Everything else falls back to the GNU extension, which
- * swallows the comma when no arguments are passed. */
-#if (defined(__clang__) && __clang_major__ >= 8) ||                          \
-    (defined(_MSC_VER) && defined(_MSVC_TRADITIONAL) && !_MSVC_TRADITIONAL) || \
-    (defined(__STDC_VERSION__) && __STDC_VERSION__ >= 202311L)
-#define CMOCKA_VA_ARGS(...) __VA_OPT__(,) __VA_ARGS__
-#else
-/* Fallback for compilers without __VA_OPT__ (MSVC traditional
- * preprocessor, GCC < 8, strict pre-C23 modes): the GNU extension
- * swallows the comma when no arguments are passed. */
-#define CMOCKA_VA_ARGS(...) , ##__VA_ARGS__
-#endif
 /** @endcond */
 
 /** @} */ /* cmocka_util */
@@ -5875,8 +5854,10 @@ void stop(void);
  */
 void fail_msg(const char *msg, ...);
 #else
-#define fail_msg(msg, ...) do { \
-    cmocka_print_error("ERROR: " msg "\n" CMOCKA_VA_ARGS(__VA_ARGS__)); \
+#define fail_msg(...) do { \
+    cmocka_print_error("ERROR: "); \
+    cmocka_print_error(__VA_ARGS__); \
+    cmocka_print_error("\n"); \
     fail(); \
 } while (0)
 #endif
@@ -6639,11 +6620,11 @@ enum cm_message_output {
  */
 void cm_print_error(const char* const format, ...);
 #else
-#define cm_print_error(format, ...)                           \
+#define cm_print_error(...)                                   \
     do {                                                      \
         CMOCKA_DEPRECATION_WARNING(                           \
             "cm_print_error: use cmocka_print_error instead") \
-        cmocka_print_error(format CMOCKA_VA_ARGS(__VA_ARGS__));         \
+        cmocka_print_error(__VA_ARGS__);                      \
     } while (0)
 #endif
 

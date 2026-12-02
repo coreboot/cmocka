@@ -79,6 +79,7 @@ set(CMOCKA_TESTS
     test_skip_filter
     test_skip_filter_env
     test_mock_exit
+    test_fail_msg
     )
 
 if (TEST_EXCEPTION_HANDLER)
@@ -95,6 +96,11 @@ foreach(_CMOCKA_TEST ${CMOCKA_TESTS})
 
     add_cmocka_test_environment(${_CMOCKA_TEST})
 endforeach()
+
+# test_fail_msg must build without GNU extensions in the preprocessor
+if (CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(test_fail_msg PRIVATE -std=c99 -Wpedantic -Werror)
+endif()
 
 ### Environment
 
@@ -281,6 +287,14 @@ if (TEST_EXCEPTION_HANDLER)
                              PASS_REGULAR_EXPRESSION
                              "Test failed with exception")
 endif (TEST_EXCEPTION_HANDLER)
+
+# test_fail_msg
+set_tests_properties(
+    test_fail_msg
+        PROPERTIES
+        PASS_REGULAR_EXPRESSION
+        "\\[  FAILED  \\] tests: 2 test"
+)
 
 # test_mock_exit - verify error message is printed when mock() called outside test
 set_tests_properties(
