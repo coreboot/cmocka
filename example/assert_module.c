@@ -28,29 +28,18 @@
  * 3. This allows testing that functions correctly assert on invalid input
  */
 
-#include <assert.h>
-
 #include "assert_module.h"
 
 /*
- * If unit testing is enabled, override assert() with mock_assert().
- *
- * This is a powerful pattern for testing code that uses assertions:
- * - In production (UNIT_TESTING not defined): normal assert() behavior
- * - In tests (UNIT_TESTING defined): assertions become testable events
- *
- * The mock_assert() function is provided by cmocka and works with
- * expect_assert_failure() in test code.
+ * In tests (UNIT_TESTING defined), <cmocka_assert.h> makes assert() call
+ * mock_assert(), which works with expect_assert_failure() in test code.
+ * Production builds use the standard assert() and do not need cmocka.
  */
 #ifdef UNIT_TESTING
-extern void mock_assert(const int result,
-                        const char *const expression,
-                        const char *const file,
-                        const int line);
-#undef assert
-#define assert(expression) \
-    mock_assert(((expression) ? 1 : 0), #expression, __FILE__, __LINE__);
-#endif /* UNIT_TESTING */
+#include <cmocka_assert.h>
+#else
+#include <assert.h>
+#endif
 
 /**
  * @brief Increment an integer value with assertion

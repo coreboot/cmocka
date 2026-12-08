@@ -6258,7 +6258,8 @@ void test_free(void *ptr);
  *
  * Runtime assert macros like the standard C library's assert() should be
  * redefined in modules being tested to use cmocka's mock_assert() function.
- * Normally mock_assert() signals a test failure. If a function is called using
+ * The easiest way is to include <cmocka_assert.h> instead of <assert.h> in
+ * those modules and build them with UNIT_TESTING defined. Normally mock_assert() signals a test failure. If a function is called using
  * the expect_assert_failure() macro, any calls to mock_assert() within the
  * function will result in the execution of the test. If no calls to
  * mock_assert() occur during the function called via expect_assert_failure() a
@@ -6281,10 +6282,26 @@ void test_free(void *ptr);
  *
  * @param[in]  line  The line mock_assert() is called.
  *
- * @note The type of @p line must stay `int`. Projects redeclare mock_assert()
- * with this exact signature in their own headers (see the snippet below).
- * Changing it breaks their build, or, if they do not include this header,
- * passes mismatched argument types across the ABI.
+ * Include <cmocka_assert.h> in the tested module and build it with
+ * UNIT_TESTING defined:
+ *
+ * @code
+ * #ifdef UNIT_TESTING
+ * #include <cmocka_assert.h>
+ * #else
+ * #include <assert.h>
+ * #endif
+ *
+ * void increment_value(int * const value) {
+ *     assert(value);
+ *     (*value) ++;
+ * }
+ * @endcode
+ *
+ * Legacy code (do not use anymore):
+ *
+ * Code that must also build against cmocka versions without
+ * <cmocka_assert.h> can declare mock_assert() itself:
  *
  * @code
  * #ifdef UNIT_TESTING
@@ -6295,12 +6312,13 @@ void test_free(void *ptr);
  * #define assert(expression) \
  *     mock_assert(((expression) ? 1 : 0), #expression, __FILE__, __LINE__)
  * #endif
- *
- * void increment_value(int * const value) {
- *     assert(value);
- *     (*value) ++;
- * }
  * @endcode
+ *
+ * @note The type of @p line must stay `int`. Projects redeclare mock_assert()
+ * with this exact signature in their own headers (see the snippet below).
+ * Changing it breaks their build, or, if they do not include this header,
+ * passes mismatched argument types across the ABI.
+ *
  *
  * @see assert(3)
  * @see expect_assert_failure

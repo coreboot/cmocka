@@ -7,6 +7,7 @@ configure_file(${CMAKE_CURRENT_SOURCE_DIR}/cmocka_version.h.cmake
 install(FILES
             cmocka.h
             cmocka_pbc.h
+            cmocka_assert.h
             ${CMAKE_CURRENT_BINARY_DIR}/cmocka_version.h
         DESTINATION
             ${CMAKE_INSTALL_INCLUDEDIR}

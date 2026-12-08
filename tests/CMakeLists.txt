@@ -80,6 +80,7 @@ set(CMOCKA_TESTS
     test_skip_filter_env
     test_mock_exit
     test_fail_msg
+    test_mock_assert
     )
 
 if (TEST_EXCEPTION_HANDLER)
@@ -101,6 +102,9 @@ endforeach()
 if (CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
     target_compile_options(test_fail_msg PRIVATE -std=c99 -Wpedantic -Werror)
 endif()
+
+# test_mock_assert tests <cmocka_assert.h>, which only acts with UNIT_TESTING
+target_compile_definitions(test_mock_assert PRIVATE UNIT_TESTING=1)
 
 ### Environment
 
@@ -294,6 +298,14 @@ set_tests_properties(
         PROPERTIES
         PASS_REGULAR_EXPRESSION
         "\\[  FAILED  \\] tests: 2 test"
+)
+
+# test_mock_assert
+set_tests_properties(
+    test_mock_assert
+        PROPERTIES
+        PASS_REGULAR_EXPRESSION
+        "\\[  FAILED  \\] tests: 1 test"
 )
 
 # test_mock_exit - verify error message is printed when mock() called outside test

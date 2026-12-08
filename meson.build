@@ -50,7 +50,7 @@ if meson.is_subproject()
   cmocka_dep = declare_dependency(include_directories : cmocka_includes,
                                   link_with : libcmocka)
 else
-  install_headers('include/cmocka.h')
+  install_headers('include/cmocka.h', 'include/cmocka_assert.h')
 
   pkgconfig = import('pkgconfig')
   pkgconfig.generate(libraries : [libcmocka],
