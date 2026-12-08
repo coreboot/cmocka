@@ -4,6 +4,23 @@ All notable changes to cmocka since version 0.1 are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [2.0.5] - 2026-12-08
+
+### Added
+
+- Added `cmocka_assert.h` to redirect `assert()` to `mock_assert()`, so
+  projects no longer need to copy the `mock_assert()` declaration into
+  their own headers
+
+### Fixed
+
+- Fixed build failure with conflicting types for `mock_assert()` in projects
+  that declare it with `const int line`, a regression introduced in 2.0.3.
+  The `line` parameter is an `int` again (#119)
+- Fixed the documented `assert()` redirect truncating pointers to `int`,
+  which made `assert(ptr)` fail for a valid pointer whose low 32 bits are
+  zero, and broke `assert()` used as an expression
+
 ## [2.0.4] - 2026-12-02
 
 ### Fixed
@@ -462,7 +479,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 - Initial cmockery release: A lightweight library to simplify and
   generalize the process of writing unit tests for C applications
 
-[Unreleased]: https://gitlab.com/cmocka/cmocka/compare/cmocka-2.0.4...HEAD
+[Unreleased]: https://gitlab.com/cmocka/cmocka/compare/cmocka-2.0.5...HEAD
+[2.0.5]: https://gitlab.com/cmocka/cmocka/compare/cmocka-2.0.4...cmocka-2.0.5
 [2.0.4]: https://gitlab.com/cmocka/cmocka/compare/cmocka-2.0.3...cmocka-2.0.4
 [2.0.3]: https://gitlab.com/cmocka/cmocka/compare/cmocka-2.0.2...cmocka-2.0.3
 [2.0.2]: https://gitlab.com/cmocka/cmocka/compare/cmocka-2.0.1...cmocka-2.0.2
