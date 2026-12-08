@@ -3466,14 +3466,14 @@ void _check_expected(
 
 /* Replacement for assert. */
 void mock_assert(const int result, const char* const expression,
-                 const char* const file, const size_t line) {
+                 const char* const file, const int line) {
     if (!result) {
         if (global_expecting_assert) {
             global_last_failed_assert = expression;
             longjmp(global_expect_assert_env, 1);
         } else {
             cmocka_print_error("ASSERT: %s\n", expression);
-            _fail(file, line);
+            _fail(file, (size_t)line);
         }
     }
 }

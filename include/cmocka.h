@@ -6281,10 +6281,15 @@ void test_free(void *ptr);
  *
  * @param[in]  line  The line mock_assert() is called.
  *
+ * @note The type of @p line must stay `int`. Projects redeclare mock_assert()
+ * with this exact signature in their own headers (see the snippet below).
+ * Changing it breaks their build, or, if they do not include this header,
+ * passes mismatched argument types across the ABI.
+ *
  * @code
  * #ifdef UNIT_TESTING
  * extern void mock_assert(const int result, const char* const expression,
- *                         const char * const file, const size_t line);
+ *                         const char * const file, const int line);
  *
  * #undef assert
  * #define assert(expression) \
@@ -6301,7 +6306,7 @@ void test_free(void *ptr);
  * @see expect_assert_failure
  */
 void mock_assert(const int result, const char* const expression,
-                 const char * const file, const size_t line);
+                 const char * const file, const int line);
 
 #ifdef DOXYGEN
 /**
