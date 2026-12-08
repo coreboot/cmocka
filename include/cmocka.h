@@ -6293,7 +6293,7 @@ void test_free(void *ptr);
  *
  * #undef assert
  * #define assert(expression) \
- *     mock_assert((int)(expression), #expression, __FILE__, __LINE__);
+ *     mock_assert(((expression) ? 1 : 0), #expression, __FILE__, __LINE__)
  * #endif
  *
  * void increment_value(int * const value) {
