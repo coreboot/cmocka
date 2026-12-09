@@ -21,6 +21,11 @@ static void mock_function_ptr(void **result)
     *result = mock_parameter_ptr_type(result, void *);
 }
 
+static void mock_function_param_uint(uintmax_t *result)
+{
+    *result = mock_parameter_uint(result);
+}
+
 
 static void mock_function_call_times(size_t times, int expectedValue)
 {
@@ -93,6 +98,28 @@ static void test_will_return_ptr_type_mismatch(void **state)
     mock_function_ptr((void*)&result_param);
 }
 
+static void test_will_set_parameter_int_always_type_mismatch(void **state)
+{
+    intmax_t value = 42;
+    uintmax_t result_param = 0;
+
+    (void) state;
+
+    will_set_parameter_int_always(mock_function_param_uint, result, value);
+    mock_function_param_uint(&result_param);
+}
+
+static void test_will_set_parameter_int_count_type_mismatch(void **state)
+{
+    intmax_t value = 42;
+    uintmax_t result_param = 0;
+
+    (void) state;
+
+    will_set_parameter_int_count(mock_function_param_uint, result, value, 2);
+    mock_function_param_uint(&result_param);
+}
+
 int main(void)
 {
     const struct CMUnitTest will_set_parameter_mock_tests[] = {
@@ -102,6 +129,8 @@ int main(void)
         cmocka_unit_test_teardown(test_will_return_fails_for_no_calls, teardown),
         cmocka_unit_test(test_will_return_int_type_mismatch),
         cmocka_unit_test(test_will_return_ptr_type_mismatch),
+        cmocka_unit_test(test_will_set_parameter_int_always_type_mismatch),
+        cmocka_unit_test(test_will_set_parameter_int_count_type_mismatch),
     };
 
     return cmocka_run_group_tests(will_set_parameter_mock_tests, NULL, NULL);

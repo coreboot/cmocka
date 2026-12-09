@@ -93,6 +93,26 @@ static void test_will_return_ptr_type_mismatch(void **state)
     mock_function_ptr();
 }
 
+static void test_will_return_int_always_type_mismatch(void **state)
+{
+    intmax_t value = 42;
+
+    (void) state;
+
+    will_return_int_always(mock_function_uint, value);
+    mock_function_uint();
+}
+
+static void test_will_return_int_count_type_mismatch(void **state)
+{
+    intmax_t value = 42;
+
+    (void) state;
+
+    will_return_int_count(mock_function_uint, value, 2);
+    mock_function_uint();
+}
+
 int main(void)
 {
     const struct CMUnitTest will_return_mock_tests[] = {
@@ -102,6 +122,8 @@ int main(void)
         cmocka_unit_test_teardown(test_will_return_fails_for_no_calls, teardown),
         cmocka_unit_test(test_will_return_int_type_mismatch),
         cmocka_unit_test(test_will_return_ptr_type_mismatch),
+        cmocka_unit_test(test_will_return_int_always_type_mismatch),
+        cmocka_unit_test(test_will_return_int_count_type_mismatch),
     };
 
     return cmocka_run_group_tests(will_return_mock_tests, NULL, NULL);

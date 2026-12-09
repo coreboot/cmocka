@@ -268,14 +268,18 @@ set_tests_properties(
     test_returns_fail
         PROPERTIES
         PASS_REGULAR_EXPRESSION
-        "\\[  FAILED  \\] will_return_mock_tests: 6 test"
+        "\\[  FAILED  \\] will_return_mock_tests: 8 test"
+        FAIL_REGULAR_EXPRESSION
+        "(AddressSanitizer|double free)"
 )
 # test_named_returns_fail ensure proper failures
 set_tests_properties(
     test_set_parameter_fail
         PROPERTIES
         PASS_REGULAR_EXPRESSION
-        "\\[  FAILED  \\] will_set_parameter_mock_tests: 6 test"
+        "\\[  FAILED  \\] will_set_parameter_mock_tests: 8 test"
+        FAIL_REGULAR_EXPRESSION
+        "(AddressSanitizer|double free)"
 )
 # test_set_errno_fail ensure proper failures
 set_tests_properties(

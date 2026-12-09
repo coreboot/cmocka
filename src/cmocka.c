@@ -1173,7 +1173,9 @@ CMockaValueData _mock(const char *const function,
                                        global_last_mock_value_location.file,
                                        global_last_mock_value_location.line);
                 }
-                free(symbol);
+                if (rc == 1) {
+                    free(symbol);
+                }
                 exit_test(true);
             }
         }
@@ -1231,7 +1233,9 @@ CMockaValueData _mock_parameter(const char *const function,
                                        global_last_named_mock_value_location.file,
                                        global_last_named_mock_value_location.line);
                 }
-                free(symbol);
+                if (rc == 1) {
+                    free(symbol);
+                }
                 exit_test(true);
             }
         }
